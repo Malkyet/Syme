@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rose Rupunye Orre — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-950: #071827;
+    --navy-900: #0b2236;
+    --navy-800: #12324a;
+    --blue-700: #235d82;
+    --teal-500: #2f9aa0;
+    --teal-300: #77c7c5;
+    --cream: #f4f1e8;
+    --white: #ffffff;
+    --ink: #102230;
+    --muted: #587080;
+    --line: rgba(16, 34, 48, 0.12);
+    --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  section { scroll-margin-top: 82px; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: clamp(20px, 6vw, 96px);
+    background: rgba(7, 24, 39, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+  }
+  .nav .brand {
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+  .nav ul { list-style: none; display: flex; gap: 28px; }
+  .nav ul a {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.72);
+    transition: color 180ms ease;
+  }
+  .nav ul a:hover, .nav ul a:focus-visible { color: var(--teal-300); }
+
+  .hero {
+    position: relative;
+    padding: clamp(48px, 7vw, 88px) clamp(20px, 6vw, 96px);
+    background:
+      radial-gradient(circle at 82% 18%, rgba(119, 199, 197, 0.24), transparent 28%),
+      linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 58%, #1d5268 100%);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: stretch;
+  }
+  .glass {
+    position: relative;
+    min-height: 520px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.055);
+    box-shadow: 0 24px 60px rgba(2, 14, 24, 0.22);
+    padding: clamp(36px, 5vw, 68px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--teal-300);
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    color: var(--white);
+    font-size: clamp(48px, 6.4vw, 84px);
+    line-height: 0.98;
+    font-weight: 300;
+    letter-spacing: -0.045em;
+  }
+  .hero h1 strong { font-weight: 750; display: block; }
+  .hero .lede {
+    margin-top: 28px;
+    max-width: 32ch;
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.7;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--teal-500);
+    color: var(--white);
+    border: 1px solid var(--teal-500);
+    transition: background 180ms ease, transform 180ms ease;
+  }
+  .btn.ghost { background: transparent; border-color: rgba(255, 255, 255, 0.38); }
+  .btn:hover, .btn:focus-visible {
+    background: var(--white);
+    color: var(--navy-900);
+    border-color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .photo {
+    min-height: 520px;
+    border-radius: 24px;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(7, 24, 39, 0.04), rgba(7, 24, 39, 0.28)),
+      #dce6e8 url("WhatsApp Image 2026-12-24 at 16.45.04.jpeg") center 20% / cover no-repeat;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 24px 60px rgba(2, 14, 24, 0.22);
+  }
+
+  section {
+    padding: clamp(72px, 9vw, 112px) clamp(20px, 6vw, 96px);
+    border-top: 1px solid var(--line);
+  }
+  section:nth-of-type(even) { background: #edf2ef; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+  }
+  .section-head h2 {
+    color: var(--navy-900);
+    font-size: clamp(38px, 4.6vw, 62px);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+  .section-head h2 strong { font-weight: 750; }
+  .label {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--blue-700);
+  }
+  .quote {
+    color: var(--navy-900);
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.25;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    max-width: 30ch;
+  }
+  .quote strong { font-weight: 750; }
+  .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(28px, 7vw, 96px); align-items: start; }
+  .about-grid p { color: var(--muted); font-size: 17px; margin-bottom: 18px; }
+  .about-grid p strong { color: var(--navy-900); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card {
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    padding: 34px 30px 38px;
+    background: var(--white);
+    box-shadow: 0 10px 30px rgba(16, 34, 48, 0.06);
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+  }
+  .card .num {
+    width: fit-content;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--blue-700);
+    border-bottom: 2px solid var(--teal-300);
+  }
+  .card h3 {
+    color: var(--navy-900);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 18px 0 14px;
+  }
+  .card p, .card li {
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .card ul { list-style: none; }
+  .card li { padding: 7px 0; border-top: 1px solid var(--line); }
+  .card li:first-child { border-top: 0; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(35, 93, 130, 0.18);
+    background: #dfeaed;
+    color: var(--navy-800);
+  }
+
+  .timeline { display: grid; gap: 14px; }
+  .step {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 28px;
+    align-items: center;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    padding: 26px 30px;
+    background: var(--white);
+  }
+  .step.current {
+    border-left: 4px solid var(--teal-500);
+    background: linear-gradient(90deg, #edf7f5 0%, var(--white) 65%);
+  }
+  .step .years {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--blue-700);
+    letter-spacing: 0.04em;
+  }
+  .step h3 { color: var(--navy-900); font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+  .step p { color: var(--muted); font-size: 15px; margin-top: 3px; font-family: var(--mono); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); }
+  .list-plain { list-style: none; }
+  .list-plain li {
+    font-size: 18px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 14px;
+  }
+  .list-plain li::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-top: 11px;
+    border-radius: 50%;
+    background: var(--teal-500);
+    flex: none;
+  }
+
+  .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .ref {
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    padding: 32px;
+    background: var(--white);
+    box-shadow: 0 10px 30px rgba(16, 34, 48, 0.05);
+  }
+  .ref h3 { color: var(--navy-900); font-size: 22px; font-weight: 700; }
+  .ref .role { font-family: var(--mono); font-size: 13px; color: var(--blue-700); margin-top: 4px; }
+  .ref .tel { font-family: var(--mono); font-size: 15px; margin-top: 16px; }
+  .ref a { text-decoration: none; border-bottom: 1px solid rgba(35, 93, 130, 0.35); }
+
+  .contact {
+    border-radius: 20px;
+    padding: clamp(40px, 6vw, 72px);
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 70%, #1d5268 100%);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: end;
+  }
+  .contact h2 {
+    color: var(--white);
+    font-size: clamp(48px, 6vw, 78px);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .contact h2 strong { font-weight: 750; }
+  .contact-info {
+    color: rgba(255, 255, 255, 0.86);
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 2;
+  }
+  .contact-info a { text-decoration: none; border-bottom: 1px solid rgba(119, 199, 197, 0.55); }
+  .contact-info a:hover { color: var(--teal-300); }
+  footer {
+    padding: 26px clamp(20px, 6vw, 96px);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.62);
+    background: var(--navy-950);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .nav { height: 68px; }
+    .hero-grid, .about-grid, .two, .refs, .contact { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
+    .photo { min-height: 420px; order: -1; }
+    .step { grid-template-columns: 1fr; gap: 8px; }
+    .nav ul { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .glass, .card, .contact, .ref, .step { border-radius: 12px; }
+    .photo { border-radius: 12px; min-height: 340px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="#top">Rose Rupunye Orre</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#interests">Interests</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-grid">
+    <div class="glass">
+      <p class="eyebrow">Education · Biology &amp; Home Science</p>
+      <h1>Hello, I’m <strong>Rose.</strong></h1>
+      <p class="lede">Aspiring teacher of Biology and Home Science</p>
+      <div class="btn-row">
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn ghost" href="#education">See my path</a>
+      </div>
+    </div>
+    <div class="photo" role="img" aria-label="Portrait of Rose Rupunye Orre"></div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <p class="label" style="margin-bottom:22px">About me</p>
+      <p class="quote">I bring <strong>curiosity, care and structure</strong> to every lesson I plan.</p>
+    </div>
+    <div>
+      <p>I’m a Bachelor of Education (Science) student at Chuka University, specialising in Biology and Home Science. My foundation covers subject content, teaching methods, lesson planning, classroom management and learner assessment.</p>
+      <p>I work well both independently and in a team, I learn quickly, and I stay committed to professionalism, confidentiality and integrity.</p>
+      <p><strong style="color:#fff">What I’m looking for:</strong> teaching practice in a real school, where I can apply my knowledge, support learners’ growth and build my skills as a teacher.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <h2>What I <strong>bring</strong></h2>
+    <span class="label">Teaching · Science · Digital</span>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <span class="num">01</span>
+      <h3>Biology &amp; Home Science</h3>
+      <ul>
+        <li>Strong subject content</li>
+        <li>Nutrition and health awareness</li>
+        <li>Nature study and conservation</li>
+      </ul>
+    </article>
+    <article class="card">
+      <span class="num">02</span>
+      <h3>Teaching practice</h3>
+      <ul>
+        <li>Lesson planning</li>
+        <li>Classroom management</li>
+        <li>Learner assessment</li>
+        <li>Peer tutoring and mentoring</li>
+      </ul>
+    </article>
+    <article class="card">
+      <span class="num">03</span>
+      <h3>Computer skills</h3>
+      <ul>
+        <li>Word: reports and documents</li>
+        <li>Excel: data, formulas and pivot tables</li>
+        <li>PowerPoint: professional presentations</li>
+        <li>Access: databases and queries</li>
+      </ul>
+    </article>
+  </div>
+  <div class="chips" style="margin-top:44px">
+    <span class="chip">Communication</span>
+    <span class="chip">Organisation</span>
+    <span class="chip">Time management</span>
+    <span class="chip">Problem-solving</span>
+    <span class="chip">Team player</span>
+    <span class="chip">Software installation &amp; troubleshooting</span>
+    <span class="chip">Online research</span>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head">
+    <h2>My <strong>education</strong></h2>
+    <span class="label">2013 — Present</span>
+  </div>
+  <div class="timeline">
+    <div class="step current">
+      <span class="years">2025 — Current</span>
+      <div><h3>Chuka University</h3><p>Bachelor of Education (Science), Biology and Home Science</p></div>
+    </div>
+    <div class="step">
+      <span class="years">2021 — 2024</span>
+      <div><h3>Bishop Cavallera Girls High School</h3><p>Kenya Certificate of Secondary Education (KCSE)</p></div>
+    </div>
+    <div class="step">
+      <span class="years">2013 — 2020</span>
+      <div><h3>Stella Maris Primary School</h3><p>Kenya Certificate of Primary Education (KCPE)</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="interests">
+  <div class="two">
+    <div>
+      <p class="label" style="margin-bottom:22px">Beyond the classroom</p>
+      <h2 class="section-head" style="display:block;font-size:clamp(38px,4.6vw,60px);font-weight:300;letter-spacing:-.03em;line-height:1.05;margin-bottom:36px">Interests &amp; <strong>community</strong></h2>
+      <ul class="list-plain">
+        <li>Nature study and environmental conservation</li>
+        <li>Cooking, nutrition and trying new recipes</li>
+        <li>Sewing, craft work and creative design</li>
+        <li>Reading and keeping up with science and education</li>
+        <li>Mentoring and peer tutoring</li>
+        <li>Community health and nutrition awareness</li>
+      </ul>
+    </div>
+    <div>
+      <p class="label" style="margin-bottom:22px">Attributes</p>
+      <ul class="list-plain">
+        <li>Strong analytical, scientific and problem-solving skills</li>
+        <li>Good communication and classroom presentation skills</li>
+        <li>High integrity, professionalism and confidentiality</li>
+        <li>Self-motivated, disciplined and quick to learn</li>
+        <li>Languages: English and Kiswahili</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="referees">
+  <div class="section-head">
+    <h2>Referees</h2>
+    <span class="label">Available on request</span>
+  </div>
+  <div class="refs">
+    <div class="ref">
+      <h3>Mr. Walter Malkyet</h3>
+      <p class="tel"><a href="tel:0701406699" style="color:inherit">0701 406 699</a></p>
+    </div>
+    <div class="ref">
+      <h3>Dr. Caroline Anaye</h3>
+      <p class="role">Senior Lecturer, Chuka University</p>
+      <p class="tel"><a href="tel:0722941483" style="color:inherit">0722 941 483</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <h2>Let’s <strong>talk.</strong></h2>
+    <div class="contact-info">
+      <p>P.O Box 109-60400, Chuka</p>
+      <p><a href="tel:0115666752">0115 666 752</a></p>
+      <p><a href="mailto:rupunye.orre@gmail.com">rupunye.orre@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© Rose Rupunye Orre</span>
+  <span>Built with care for learners</span>
+</footer>
+
+</body>
+</html>
